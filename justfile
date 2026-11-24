@@ -18,6 +18,10 @@ build:
 install:
     cargo install --path . --locked
 
+# Reinstall from this checkout even if the version number hasn't changed
+update:
+    cargo install --path . --locked --force
+
 # Tests
 test:
     cargo test --all-features
