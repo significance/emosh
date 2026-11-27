@@ -253,7 +253,7 @@ At minimum, it costs nothing to be kind.
 > I feel the need to say: I do realise the intelligence is artificial, and I have a pretty good
 > understanding of what I am dealing with here, from a mathematical and software perspective. But
 > practice makes perfect, and I think being lovely to each other, regardless of our position in
-> life, colour, creed, gender or information-transforming substrate, silicon or meat, should
+> life, colour, creed, gender or information-transforming substrate, silicon or cells, should
 > always be encouraged and will always be found welcome.
 >
 > Much love,
