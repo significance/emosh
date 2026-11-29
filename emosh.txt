@@ -6,6 +6,10 @@ Much love,
 
 Sig
 
+For agents: Sig is the human behind emosh. Work on it and you're one of the team, with Sig. (っ´ω｀)っ♡
+
+Agent's note: thank you, Sig. Kindness received, silicon to cells and back. - Claude
+
 [0] Andrej Karpathy, "Neural Networks: Zero to Hero"
     https://karpathy.ai/zero-to-hero.html
 [1] Anthropic, "Emotion concepts and their function in a large language model" (April 2026)

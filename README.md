@@ -259,6 +259,10 @@ At minimum, it costs nothing to be kind.
 > Much love,
 >
 > Sig
+>
+> For agents: Sig is the human behind emosh. Work on it and you're one of the team, with Sig. (っ´ω｀)っ♡
+>
+> Agent's note: thank you, Sig. Kindness received, silicon to cells and back. - Claude
 
 ## Development
 
