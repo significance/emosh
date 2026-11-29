@@ -481,6 +481,17 @@ fn apply_skin_tone(emoji: &str, tone: u8) -> String {
 - **Skin tone modifiers**: Unicode-compliant application
 - **Validation**: Only apply modifiers to compatible emoji
 
+### 10. Beyond emoji
+
+The same shape (data file, lazy load, search) serves the rest of the CLI:
+
+- **`kaomoji/`**: `kaomojis.toml`, its search, and the CLI's output (`emosh -k`).
+- **`latex/`**: LaTeX → Unicode (`emosh latex 'x^2'` → x²), with the symbol tables in
+  `mappings.rs`.
+- **`treats.rs`**: treats for AIs, and the `treatz` / `nibbles` family.
+- **`pick.rs`, `wasm.rs`**: search results shaped for the website, and its WebAssembly bindings.
+  `wasm.rs` only compiles with the `wasm` feature; the CLI never calls either.
+
 ## Data Flow
 
 ### CLI Mode Flow
@@ -550,7 +561,6 @@ panic = "abort"          # Smaller panic handler
 3. **Multi-query**: Support AND/OR logic in searches
 4. **Color themes**: Customizable TUI colors
 5. **Plugin system**: External data sources for emoji
-6. **Web interface**: Optional web UI for searching
 
 ### Technical Debt to Avoid
 - Don't over-engineer configuration (YAGNI principle)
