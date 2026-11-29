@@ -1,148 +1,56 @@
-# Release Process
+# Releasing emosh
 
-This document describes the automated release process for emosh.
+Releases are built by [cargo-dist](https://opensource.axo.dev/cargo-dist/) (`dist-workspace.toml`,
+`.github/workflows/release.yml`). Pushing a version tag builds every platform and publishes a
+GitHub Release with the archives and the two installers. Nothing is published to crates.io.
 
-## Overview
+## What a release contains
 
-Releases are fully automated via GitHub Actions. When you push a version tag, the system automatically:
+- **Installers:** `emosh-installer.sh` (`curl | sh`) and `emosh-installer.ps1` (`irm | iex`).
+- **Archives** for:
+  - Linux: x86_64, aarch64 (Raspberry Pi 3/4/5, 64-bit), armv7 (Pi 2/3/4, 32-bit), armv6 (Pi Zero, Pi 1)
+  - macOS: Apple Silicon and Intel
+  - Windows: x86_64
 
-1. Builds binaries for all supported platforms
-2. Creates shell/PowerShell installers
-3. Creates a GitHub Release with downloadable archives
-
-## Supported Platforms
-
-The release workflow builds for:
-
-- **Linux**
-  - x86_64 (Intel/AMD 64-bit)
-  - aarch64 (ARM64)
-- **macOS**
-  - x86_64 (Intel)
-  - aarch64 (Apple Silicon)
-- **Windows**
-  - x86_64
-
-## Creating a Release
-
-### 1. Update Version
-
-Update the version in `Cargo.toml`:
-
-```toml
-[package]
-version = "0.2.0"  # New version
-```
-
-### 2. Update Changelog
-
-Create/update `CHANGELOG.md` with release notes:
-
-```markdown
-## [0.2.0] - 2025-01-15
-
-### Added
-- Signal Desktop keyword alignment
-- CLI auto-copy to clipboard
-
-### Changed
-- Exact keyword matches now score 10000 (was 100)
-
-### Fixed
-- Keyword conflict resolution
-```
-
-### 3. Commit Changes
+## Cutting a release
 
 ```bash
-git add Cargo.toml CHANGELOG.md
-git commit -m "chore: bump version to 0.2.0"
+# 1. Bump the version in Cargo.toml (Cargo.lock follows on the next build)
+cargo build
+git commit -am "chore: bump version to 0.1.11"
 git push origin master
+
+# 2. Tag it and push the tag
+git tag v0.1.11
+git push origin v0.1.11
 ```
 
-### 4. Create and Push Tag
+`version-check.yml` fails the run if the tag and `Cargo.toml` disagree. The builds take 10–15
+minutes; the release appears under GitHub Releases when they finish. Then check it:
 
 ```bash
-# Create annotated tag
-git tag -a v0.2.0 -m "Release v0.2.0"
-
-# Push tag to trigger release workflow
-git push origin v0.2.0
+curl -fsSL https://github.com/significance/emosh/releases/latest/download/emosh-installer.sh | sh
+emosh --version
 ```
 
-### 5. Monitor Release
+Versions follow [Semantic Versioning](https://semver.org/): a fix bumps the patch, a feature the
+minor.
 
-1. Go to GitHub Actions tab
-2. Watch the "Release" workflow
-3. Builds take ~10-15 minutes
-4. Release appears in GitHub Releases when complete
+## If it fails
 
-## Post-Release
+- Read the failing job in the Actions tab.
+- The tag must match `Cargo.toml` exactly (`v0.1.11` ↔ `version = "0.1.11"`).
+- Run what CI runs first: `just check` (or `cargo test`, `cargo clippy -- -D warnings`,
+  `cargo fmt --check`).
+- A macOS job waiting forever usually means a retired runner label: the pinned runners are in
+  `[dist.github-custom-runners]` in `dist-workspace.toml`.
 
-After the automated release completes:
+## Adding more installers (optional)
 
-1. **Verify GitHub Release**: Check that all platform binaries are attached
-2. **Verify crates.io**: Visit https://crates.io/crates/emosh to confirm publication
-3. **Test Installation**: Try installing from various sources:
-   ```bash
-   # From crates.io
-   cargo install emosh
-   
-   # From GitHub release
-   curl -L https://github.com/significance/emosh/releases/download/v0.2.0/emosh-linux-x86_64.tar.gz | tar xz
-   ```
+**Homebrew:** create a public `significance/homebrew-emosh`, add a PAT with `repo` and
+`workflow` as the `HOMEBREW_TAP_TOKEN` secret, uncomment `tap` under `[package.metadata.dist]` in
+`Cargo.toml`, add `"homebrew"` to `installers` and `publish-jobs` in `dist-workspace.toml`, and
+run `dist generate`. Then: `brew install significance/emosh/emosh`.
 
-## Package Manager Publishing
-
-npm and Homebrew publishing are not yet configured. See [RELEASE_SETUP.md](RELEASE_SETUP.md) for instructions on enabling them.
-
-## Troubleshooting
-
-### Release workflow fails
-
-- Check GitHub Actions logs for specific errors
-- Ensure Cargo.toml version matches the tag version
-- Verify all tests pass: `cargo test`
-- Verify clippy passes: `cargo clippy -- -D warnings`
-
-### crates.io publish fails
-
-- Check if version already exists on crates.io
-- Verify `CARGO_REGISTRY_TOKEN` is valid
-- Ensure `Cargo.toml` has required metadata
-
-### Binaries don't work
-
-- Test locally before tagging: `cargo build --release --target <target>`
-- Check that dependencies are statically linked
-- Verify target architecture matches the build
-
-## Manual Release (Emergency)
-
-If automated release fails, you can manually release:
-
-```bash
-# Build for current platform
-cargo build --release
-
-# Publish to crates.io
-cargo publish
-
-# Create GitHub release manually
-gh release create v0.2.0 --title "Release v0.2.0" --notes "Release notes here"
-gh release upload v0.2.0 target/release/emosh
-```
-
-## Version Numbering
-
-Follow [Semantic Versioning](https://semver.org/):
-
-- **MAJOR.MINOR.PATCH** (e.g., 1.2.3)
-- **MAJOR**: Breaking changes
-- **MINOR**: New features (backward compatible)
-- **PATCH**: Bug fixes (backward compatible)
-
-Examples:
-- `v0.1.0` → `v0.1.1`: Bug fix
-- `v0.1.1` → `v0.2.0`: New feature
-- `v0.2.0` → `v1.0.0`: Breaking change or production-ready
+**npm:** add an npm granular access token as the `NPM_TOKEN` secret, add `"npm"` to
+`installers` and `publish-jobs`, and run `dist generate`.
