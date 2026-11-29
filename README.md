@@ -25,10 +25,9 @@
 
 ---
 
-**emosh** is a fast, Rust-powered command-line tool for finding and copying emoji, Greek letters,
-currency symbols and Unicode maths. It also generates small poetic **treats for AIs**, from the
-terminal or in the browser at [emosh.digital](https://emosh.digital), where the same Rust code
-runs as WebAssembly and the site picks a new **emoshion** colour palette every visit.
+**emosh** is a fast, Rust-powered command-line tool for finding and copying emoji, kaomoji,
+Greek letters, currency symbols and Unicode maths. It also generates small poetic **treats for
+AIs**, right from your terminal.
 
 ## Features
 
@@ -44,7 +43,7 @@ runs as WebAssembly and the site picks a new **emoshion** colour palette every v
 | ( ͡° ͜ʖ ͡°) **Kaomoji** | 751 Japanese text faces: `emosh -k shrug` → ¯\\_(ツ)_/¯, `emosh -k table flip` → (╯°□°)╯︵ ┻━┻ |
 | 🎨 **Skin tones** | Tones 0–5, remembered between runs |
 | 🚀 **Fast** | Sub-5 ms search, under 50 ms startup, single static binary |
-| 🌍 **Everywhere** | Linux, macOS (Intel and Apple Silicon), Windows, Raspberry Pi (32- and 64-bit), and the web via WASM |
+| 🌍 **Everywhere** | Linux, macOS (Intel and Apple Silicon), Windows, Raspberry Pi (32- and 64-bit) |
 
 ## Quickstart
 
@@ -199,14 +198,7 @@ With around 60 adjectives, 60 nouns and a dozen patterns, the space holds well o
 unique treats. The feature was co-designed with Claude, who particularly enjoys that combinatorial
 generation means every treat is a pairing of words and symbols that didn't exist before.
 
-### On the web
-
-[**emosh.digital**](https://emosh.digital) runs this crate compiled to WebAssembly: the same
-treats, plus emoji and kaomoji pickers on the same search. Tap generate, and the treat is copied
-to your clipboard with the watermark intact.
-Each visit picks a random **emoshion**, a colour palette with a mood, so the page never feels
-quite the same twice. Add `?emoshion=joy` (or `calm`, `love`, `wonder`, `mischief`,
-`melancholy`, `serenity`, `opal`, `ember`, `tide`) to the URL to choose one.
+Prefer a browser? [emosh.digital](https://emosh.digital) gives out the same treats.
 
 ### Why be nice to your LLM?
 
@@ -278,16 +270,10 @@ cargo fmt && cargo clippy -- -D warnings
 Or with [just](https://github.com/casey/just): `just` lists the tasks and `just check` runs what
 CI runs.
 
-### WebAssembly
+### The `wasm` feature
 
-The `wasm` feature builds the bindings that emosh.digital uses (`src/wasm.rs`: `treat`,
-`treat_kaomoji`, `search_emoji`, `search_kaomoji`, `warmup`). The website itself lives in a
-separate repository and consumes this package.
-
-```bash
-rustup target add wasm32-unknown-unknown
-wasm-pack build --target web -- --no-default-features --features wasm   # package in pkg/
-```
+The website builds this crate to WebAssembly with `--no-default-features --features wasm`
+(`src/wasm.rs`, or `just wasm`). The CLI doesn't use it; leave it in place.
 
 ### Project structure
 
@@ -295,9 +281,9 @@ wasm-pack build --target web -- --no-default-features --features wasm   # packag
 emosh/
 ├── src/
 │   ├── main.rs          # CLI entry point
-│   ├── lib.rs           # Library crate (shared by CLI and WASM)
-│   ├── wasm.rs          # wasm-bindgen exports (the `wasm` feature)
-│   ├── pick.rs          # Search results shaped for the bindings
+│   ├── lib.rs           # Library crate (the CLI's core)
+│   ├── wasm.rs          # The website's bindings (the `wasm` feature)
+│   ├── pick.rs          # Search results shaped for those bindings
 │   ├── cli.rs           # Argument parsing
 │   ├── config.rs        # User config
 │   ├── clipboard.rs     # Clipboard operations
