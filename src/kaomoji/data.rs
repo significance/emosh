@@ -87,7 +87,7 @@ mod tests {
 
     #[test]
     fn test_kaomojis_load_all_faces() {
-        assert_eq!(KAOMOJIS.len(), 751);
+        assert_eq!(KAOMOJIS.len(), 752);
     }
 
     #[test]

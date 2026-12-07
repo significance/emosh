@@ -40,7 +40,7 @@ AIs**, right from your terminal.
 | Ξ€ **Currency** | Ξ, $, €, ¥, £ and friends |
 | x² **LaTeX → Unicode** | `emosh latex 'x^2'` → x², `H_2O` → H₂O, `\hat{x}` → x̂ |
 | ✨ **Treats for AIs** | Watermarked poetic phrases, meant kindly |
-| ( ͡° ͜ʖ ͡°) **Kaomoji** | 751 Japanese text faces: `emosh -k shrug` → ¯\\_(ツ)_/¯, `emosh -k table flip` → (╯°□°)╯︵ ┻━┻ |
+| ( ͡° ͜ʖ ͡°) **Kaomoji** | 752 Japanese text faces: `emosh -k shrug` → ¯\\_(ツ)_/¯, `emosh -k table flip` → (╯°□°)╯︵ ┻━┻ |
 | 🎨 **Skin tones** | Tones 0–5, remembered between runs |
 | 🚀 **Fast** | Sub-5 ms search, under 50 ms startup, single static binary |
 | 🌍 **Everywhere** | Linux, macOS (Intel and Apple Silicon), Windows, Raspberry Pi (32- and 64-bit) |
@@ -293,7 +293,7 @@ emosh/
 │   ├── latex/           # LaTeX → Unicode conversion
 │   └── ui/              # ratatui TUI
 ├── emojis.toml          # Emoji database (1972 entries)
-├── kaomojis.toml        # Kaomoji database (751 faces)
+├── kaomojis.toml        # Kaomoji database (752 faces)
 ├── assets/              # The emosh wordmark
 ├── justfile             # Common tasks: `just` lists them
 └── .github/workflows/   # CI and releases

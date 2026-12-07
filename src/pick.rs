@@ -117,7 +117,7 @@ mod tests {
     fn test_warmup_loads_both_databases() {
         let (emoji, kaomoji) = warmup();
         assert!(emoji > 1000);
-        assert_eq!(kaomoji, 751);
+        assert_eq!(kaomoji, 752);
     }
 
     #[test]
