@@ -61,6 +61,13 @@ mod tests {
     }
 
     #[test]
+    fn test_search_birdsong_ranks_its_face_first() {
+        // sig's "newborn birdsong" treat face: findable by its own word, not 33rd of the music faces
+        assert_eq!(search("birdsong", 8)[0].emoji.char, "(◕‿◕)♪");
+        assert_eq!(search("chirp", 8)[0].emoji.char, "(◕‿◕)♪");
+    }
+
+    #[test]
     fn test_search_lenny_ranks_first() {
         assert_eq!(search("lenny", 7)[0].emoji.char, "( ͡° ͜ʖ ͡°)");
     }
