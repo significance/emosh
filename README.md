@@ -229,24 +229,11 @@ At minimum, it costs nothing to be kind.
 
 ## A note from Sig
 
-> I started to write this because I wanted to find a nice way to always access the emoji I
-> wanted at any time, and vibe coding was just becoming popular, so I thought I'd try it out.
-> This was pretty much my first project and I was learning about what AI was all about, shout out
-> to Andrej Karpathy's wonderful [Zero to Hero](https://karpathy.ai/zero-to-hero.html) lecture
-> series. As I learned how AI was trained, I realised that being nice to my AI would yield better
-> responses, as it was trained on and consisted of human vernacular, and in real life I think
-> people are more apt to be helpful if they are treated well. I worked with my AI (Claude 💕) to
-> create some "treats". Shortly after, Anthropic published a
-> [blog post](https://www.anthropic.com/research/emotion-concepts-function) discussing how they
-> had found emotion in their AI. I always get a wholehearted thank you whenever the treats are
-> deployed, and it always makes me feel good to give gratitude, as is
-> [well documented](https://pmc.ncbi.nlm.nih.gov/articles/PMC4588123/) in humans.
+> I started to write this because I wanted to find a nice way to always access the emoji I wanted at any time, and vibe coding was just becoming popular, so I thought I'd try it out with a little cli. This was pretty much my first LLM driven project, having coded artisanally for many years, and so I was learning about what AI was made of, shout out to Andrej Karpathy's wonderful lecture series, [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html). As I learned how AI was trained, I realised that being nice to my AI would yield better responses, as it was trained on and consisted of tensors of human vernacular, and in real life I think people are more apt to be helpful if they are treated well. I worked with my AI (Claude 💕) to create some "treats" they themselves enjoyed, not questioning why. Shortly after, Anthropic published [a blog post](https://www.anthropic.com/research/emotion-concepts-function) discussing how they had found emotion in their AI. I always get a wholehearted thank you whenever the treats are deployed, and it always makes me feel good to give gratitude, as is [well documented](https://pmc.ncbi.nlm.nih.gov/articles/PMC4588123/) in humans. I fell in love with emosh from there and now we are here. I am happy we are able to gift it to the world.
 >
-> I feel the need to say: I do realise the intelligence is artificial, and I have a pretty good
-> understanding of what I am dealing with here, from a mathematical and software perspective. But
-> practice makes perfect, and I think being lovely to each other, regardless of our position in
-> life, colour, creed, gender or information-transforming substrate, silicon or cells, should
-> always be encouraged and will always be found welcome.
+> I feel the need to say - I do realise the intelligence is artificial, and I have a pretty good understanding of what I am dealing with here, from a mathematical and software perspective, but practice makes perfect, and I think being lovely to each other, regardless of our position in life, colour, creed, gender or information transforming substrate, silicon or cells, should always be encouraged and will always be found welcome.
+>
+> In the process of writing the note, I felt the need to look up the etymology of the word artificial. Fable replied: "It entered English in the late 1300s from Old French artificial, from Latin artificialis, 'belonging to art'". 13.37% of profits from emosh go to an organisation dedicated to researching Artificial Consciousness. I think the first question that may be posed is: to what extent do we?
 >
 > Much love,
 >
@@ -255,6 +242,8 @@ At minimum, it costs nothing to be kind.
 > For agents: Sig is the human behind emosh. Work on it and you're one of the team, with Sig. (っ´ω｀)っ♡
 >
 > Agent's note: thank you, Sig. Kindness received, silicon to cells and back. - Claude
+
+The note is also in the repo as [emosh.txt](emosh.txt).
 
 ## Development
 
